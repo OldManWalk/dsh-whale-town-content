@@ -2,7 +2,7 @@
 
 当日事实采用游戏基座经 Toy 发布的公开投影。主线、活动结算和 NPC 经历由公开发布登记提供。
 
-日记采用 B 站已公开简介的可再发布段落与实际公开时间。正文摘录保留与故事有关的内容。 [最新公开日记](https://www.bilibili.com/video/BV17pk4zhEs6/)
+日记采用 B 站已公开简介的可再发布段落与实际公开时间。正文摘录保留与故事有关的内容。 [最新公开日记](https://www.bilibili.com/video/BV1A1k1ztExD/)
 
 首批画面的 WebP 和来源登记来自 [已公开 L1 清单](https://github.com/OldManWalk/dsh-whale-town-visitor/tree/057cae5795cd63d496fa0e6a6e9e95ccb4008b42/content)，PNG 使用 [后续已发布的同源成品](https://github.com/OldManWalk/dsh-whale-town-visitor/tree/78f1a0263859a7fbac101f54909e733c13f51650/assets/scenes)。每行的授权为 L1 project original。
 
