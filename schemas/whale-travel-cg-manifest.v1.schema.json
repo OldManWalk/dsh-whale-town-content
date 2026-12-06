@@ -88,8 +88,8 @@
               "snow",
               "wind",
               "fog",
-              "cloudy",
-              "after_rain"
+              "after_rain",
+              "cloudy"
             ]
           },
           "neutral": {
@@ -114,6 +114,27 @@
             },
             "maxItems": 2,
             "minItems": 2
+          },
+          "sourcePeriod": {
+            "enum": [
+              "day_am",
+              "morning",
+              "noon",
+              "afternoon",
+              "dusk",
+              "blue_hour",
+              "night"
+            ]
+          },
+          "requiredFacts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(dry_winter|dry_winter_empty_field|dry_winter_pier|dry_winter_library_ruin|library_ruin|cabbage_sprout|flower_leaves|lavender_bloom|wet_ground|rainbreak|winter_rainbreak_leaves|snow|frost|snowmelt|frost_thaw|shore_wind|low_tide|waders|clearing|framework|commissioning|front:(tomato|strawberry|radish|cabbage|watermelon|carrot|lettuce|pumpkin|eggplant|pepper|corn):(sown|sprout|growing|ripening|mature|fallow))$"
+            },
+            "maxItems": 16,
+            "uniqueItems": true,
+            "minItems": 1
           },
           "storyIds": {
             "type": "array",
@@ -141,6 +162,21 @@
           },
           "license": {
             "const": "L1 project original"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "weight": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "characterScale": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 8
           }
         },
         "required": [
@@ -162,6 +198,190 @@
           "license"
         ]
       },
+      "maxItems": 120
+    },
+    "conditionedScenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.:-]{0,119}$"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$",
+            "format": "uri"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "mime": {
+            "const": "image/png"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8192
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "season": {
+            "enum": [
+              "any",
+              "spring",
+              "summer",
+              "autumn",
+              "winter"
+            ]
+          },
+          "period": {
+            "enum": [
+              "any",
+              "dawn",
+              "morning",
+              "day",
+              "late_day",
+              "dusk",
+              "night",
+              "noon",
+              "afternoon",
+              "blue_hour"
+            ]
+          },
+          "sky": {
+            "enum": [
+              "any",
+              "clear",
+              "partly_cloudy",
+              "overcast",
+              "light_rain",
+              "rain",
+              "snow",
+              "wind",
+              "fog",
+              "after_rain",
+              "cloudy"
+            ]
+          },
+          "neutral": {
+            "type": "boolean"
+          },
+          "ownerFoot": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "maxItems": 2,
+            "minItems": 2
+          },
+          "npcFoot": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "maxItems": 2,
+            "minItems": 2
+          },
+          "sourcePeriod": {
+            "enum": [
+              "day_am",
+              "morning",
+              "noon",
+              "afternoon",
+              "dusk",
+              "blue_hour",
+              "night"
+            ]
+          },
+          "requiredFacts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(dry_winter|dry_winter_empty_field|dry_winter_pier|dry_winter_library_ruin|library_ruin|cabbage_sprout|flower_leaves|lavender_bloom|wet_ground|rainbreak|winter_rainbreak_leaves|snow|frost|snowmelt|frost_thaw|shore_wind|low_tide|waders|clearing|framework|commissioning|front:(tomato|strawberry|radish|cabbage|watermelon|carrot|lettuce|pumpkin|eggplant|pepper|corn):(sown|sprout|growing|ripening|mature|fallow))$"
+            },
+            "maxItems": 16,
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "storyIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_.:-]{0,119}$"
+            },
+            "maxItems": 120,
+            "uniqueItems": true
+          },
+          "previewUrl": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$",
+            "format": "uri"
+          },
+          "foregroundSafeRect": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "maxItems": 4,
+            "minItems": 4
+          },
+          "license": {
+            "const": "L1 project original"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "weight": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "characterScale": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 8
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "sha256",
+          "mime",
+          "width",
+          "height",
+          "location",
+          "season",
+          "period",
+          "sky",
+          "neutral",
+          "ownerFoot",
+          "npcFoot",
+          "storyIds",
+          "foregroundSafeRect",
+          "license"
+        ]
+      },
+      "minItems": 1,
       "maxItems": 120
     }
   },

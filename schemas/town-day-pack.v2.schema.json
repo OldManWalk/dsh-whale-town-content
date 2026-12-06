@@ -70,6 +70,44 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 9007199254740991
+        },
+        "sceneryObservedAtMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sceneryFacts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(dry_winter|dry_winter_empty_field|dry_winter_pier|dry_winter_library_ruin|library_ruin|cabbage_sprout|flower_leaves|lavender_bloom|wet_ground|rainbreak|winter_rainbreak_leaves|snow|frost|snowmelt|frost_thaw|shore_wind|low_tide|waders|clearing|framework|commissioning|front:(tomato|strawberry|radish|cabbage|watermelon|carrot|lettuce|pumpkin|eggplant|pepper|corn):(sown|sprout|growing|ripening|mature|fallow))$"
+          },
+          "maxItems": 16,
+          "uniqueItems": true
+        },
+        "sceneryCapturedAtMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sceneryAttestedIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(postcard|farm-visit)-[a-z0-9-]{1,100}$"
+          },
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "solarAtMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sunsetAtMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
         }
       },
       "required": [
@@ -401,7 +439,8 @@
               "rain",
               "snow",
               "wind",
-              "fog"
+              "fog",
+              "after_rain"
             ]
           },
           "neutral": {
@@ -426,6 +465,27 @@
             },
             "maxItems": 2,
             "minItems": 2
+          },
+          "sourcePeriod": {
+            "enum": [
+              "day_am",
+              "morning",
+              "noon",
+              "afternoon",
+              "dusk",
+              "blue_hour",
+              "night"
+            ]
+          },
+          "requiredFacts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^(dry_winter|dry_winter_empty_field|dry_winter_pier|dry_winter_library_ruin|library_ruin|cabbage_sprout|flower_leaves|lavender_bloom|wet_ground|rainbreak|winter_rainbreak_leaves|snow|frost|snowmelt|frost_thaw|shore_wind|low_tide|waders|clearing|framework|commissioning|front:(tomato|strawberry|radish|cabbage|watermelon|carrot|lettuce|pumpkin|eggplant|pepper|corn):(sown|sprout|growing|ripening|mature|fallow))$"
+            },
+            "maxItems": 16,
+            "uniqueItems": true,
+            "minItems": 1
           },
           "storyIds": {
             "type": "array",
